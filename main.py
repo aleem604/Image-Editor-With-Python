@@ -51,10 +51,8 @@ class FrontEnd:
         except Exception as e:
             ttk.Label(self.frame_header, text="📷").grid(row=0, column=0, rowspan=2, padx=10)
         
-        ttk.Label(self.frame_header, text='Welcome to the Image Editor App!', 
-                 font=('Arial', 14, 'bold')).grid(row=0, column=1, sticky='w')
-        ttk.Label(self.frame_header, text='Upload, edit and save your images easily!', 
-                 font=('Arial', 10)).grid(row=1, column=1, sticky='w')
+        ttk.Label(self.frame_header, text='Welcome to the Image Editor App!', font=('Arial', 14, 'bold')).grid(row=0, column=1, sticky='w')
+        ttk.Label(self.frame_header, text='Upload, edit and save your images easily!', font=('Arial', 10)).grid(row=1, column=1, sticky='w')
 
     def create_main_menu(self):
         """Create the main menu with buttons and canvas"""
@@ -247,10 +245,8 @@ class FrontEnd:
         self.text_on_image = ttk.Entry(self.side_frame, width=20)
         self.text_on_image.grid(row=1, column=0, pady=5)
         
-        ttk.Button(self.side_frame, text="Pick Font Color", 
-                  command=self.choose_color).grid(row=2, column=0, pady=5)
-        ttk.Button(self.side_frame, text="Place Text", 
-                  command=self.text_action).grid(row=3, column=0, pady=5)
+        ttk.Button(self.side_frame, text="Pick Font Color", command=self.choose_color).grid(row=2, column=0, pady=5)
+        ttk.Button(self.side_frame, text="Place Text", command=self.text_action).grid(row=3, column=0, pady=5)
 
     def text_action(self):
         """Place text on image"""
@@ -282,8 +278,7 @@ class FrontEnd:
             return
         self.refresh_side_frame()
         
-        ttk.Button(self.side_frame, text="Pick Color", 
-                  command=self.choose_color).grid(row=0, column=0, pady=5)
+        ttk.Button(self.side_frame, text="Pick Color", command=self.choose_color).grid(row=0, column=0, pady=5)
         
         self.canvas.bind("<ButtonPress>", self.start_draw)
         self.canvas.bind("<B1-Motion>", self.draw)
@@ -363,9 +358,7 @@ class FrontEnd:
         self.display_image(self.filtered_image)
 
     def sepia_action(self):
-        kernel = np.array([[0.272, 0.534, 0.131],
-                           [0.349, 0.686, 0.168],
-                           [0.393, 0.769, 0.189]])
+        kernel = np.array([[0.272, 0.534, 0.131], [0.349, 0.686, 0.168], [0.393, 0.769, 0.189]])
         self.filtered_image = cv2.filter2D(self.edited_image, -1, kernel)
         self.display_image(self.filtered_image)
 
@@ -393,13 +386,11 @@ class FrontEnd:
         self.refresh_side_frame()
         
         ttk.Label(self.side_frame, text="Averaging Blur").grid(row=0, column=0, pady=5)
-        self.average_slider = Scale(self.side_frame, from_=1, to=31, orient=HORIZONTAL,
-                                     command=self.averaging_action)
+        self.average_slider = Scale(self.side_frame, from_=1, to=31, orient=HORIZONTAL, command=self.averaging_action)
         self.average_slider.grid(row=1, column=0, pady=5)
         
         ttk.Label(self.side_frame, text="Gaussian Blur").grid(row=2, column=0, pady=5)
-        self.gaussian_slider = Scale(self.side_frame, from_=1, to=31, orient=HORIZONTAL,
-                                      command=self.gaussian_action)
+        self.gaussian_slider = Scale(self.side_frame, from_=1, to=31, orient=HORIZONTAL, command=self.gaussian_action)
         self.gaussian_slider.grid(row=3, column=0, pady=5)
         
         ttk.Label(self.side_frame, text="Median Blur").grid(row=4, column=0, pady=5)
@@ -439,8 +430,7 @@ class FrontEnd:
         self.brightness_slider.grid(row=1, column=0, pady=5)
         
         ttk.Label(self.side_frame, text="Contrast").grid(row=2, column=0, pady=5)
-        self.contrast_slider = Scale(self.side_frame, from_=-50, to=50, resolution=1,
-                                      orient=HORIZONTAL, command=self.contrast_action)
+        self.contrast_slider = Scale(self.side_frame, from_=-50, to=50, resolution=1, orient=HORIZONTAL, command=self.contrast_action)
         self.contrast_slider.set(0)
         self.contrast_slider.grid(row=3, column=0, pady=5)
 
@@ -461,10 +451,8 @@ class FrontEnd:
             return
         self.refresh_side_frame()
         
-        ttk.Button(self.side_frame, text="Rotate Left", 
-                  command=self.rotate_left_action).grid(row=0, column=0, pady=5)
-        ttk.Button(self.side_frame, text="Rotate Right", 
-                  command=self.rotate_right_action).grid(row=1, column=0, pady=5)
+        ttk.Button(self.side_frame, text="Rotate Left", command=self.rotate_left_action).grid(row=0, column=0, pady=5)
+        ttk.Button(self.side_frame, text="Rotate Right", command=self.rotate_right_action).grid(row=1, column=0, pady=5)
 
     def flip_action(self):
         """Show flip options"""
@@ -472,10 +460,8 @@ class FrontEnd:
             return
         self.refresh_side_frame()
         
-        ttk.Button(self.side_frame, text="Flip Vertical", 
-                  command=self.vertical_action).grid(row=0, column=0, pady=5)
-        ttk.Button(self.side_frame, text="Flip Horizontal", 
-                  command=self.horizontal_action).grid(row=1, column=0, pady=5)
+        ttk.Button(self.side_frame, text="Flip Vertical", command=self.vertical_action).grid(row=0, column=0, pady=5)
+        ttk.Button(self.side_frame, text="Flip Horizontal", command=self.horizontal_action).grid(row=1, column=0, pady=5)
 
     def rotate_left_action(self):
         self.filtered_image = cv2.rotate(self.edited_image, cv2.ROTATE_90_COUNTERCLOCKWISE)
